@@ -109,9 +109,13 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete }
   } | null>(null);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+      setSmsConfigured(false);
+      return;
+    }
     let cancelled = false;
     fetch('/api/health')
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('not-ok'))))
       .then((data: { smsProviderConfigured?: boolean }) => {
         if (!cancelled) setSmsConfigured(Boolean(data.smsProviderConfigured));
       })
@@ -826,6 +830,27 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete }
                       Log in with just your registered username and 10-digit mobile number.
                     </p>
                   </div>
+
+                  {!hasAnyExistingAccount && (
+                    <div className="rounded-xl bg-indigo-500/10 border border-indigo-400/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <p className="text-xs text-indigo-100/90 leading-relaxed">
+                        First time on this link? Create your anonymous profile once on this browser,
+                        then log in anytime with just your username and mobile number.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (loginUsername.trim()) setCreateUsername(loginUsername.trim());
+                          if (loginMobile.trim()) setCreateMobile(loginMobile.trim());
+                          setLoginError('');
+                          setMode('create');
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors"
+                      >
+                        Create Account →
+                      </button>
+                    </div>
+                  )}
 
                   <div>
                     <div className="flex items-center justify-between mb-2">

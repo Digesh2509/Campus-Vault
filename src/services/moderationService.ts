@@ -18,6 +18,18 @@ export async function moderateMessage(
     };
   }
 
+  // Static hosts like GitHub Pages have no Express backend — complete immediately with local GuardBot
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+    return {
+      allowed: true,
+      category: 'clean',
+      severity: 'none',
+      reason: 'Verified by local GuardBot filter.',
+      source: 'local',
+      semanticChecked: false,
+    };
+  }
+
   // Server-side Gemini semantic toxicity check (/api/moderate)
   try {
     const response = await fetch('/api/moderate', {
