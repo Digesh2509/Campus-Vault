@@ -26,6 +26,21 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Sync a clean static GitHub Pages bundle into docs/ (single-branch main /docs deploy)
+          const docsDir = path.resolve(__dirname, 'docs');
+          const distIndex = path.resolve(distDir, 'index.html');
+          const distBundledAssets = path.resolve(distDir, 'assets');
+          if (fs.existsSync(distIndex) && fs.existsSync(distBundledAssets)) {
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.mkdirSync(docsDir, {recursive: true});
+            fs.copyFileSync(distIndex, path.resolve(docsDir, 'index.html'));
+            fs.copyFileSync(distIndex, path.resolve(docsDir, '404.html'));
+            fs.cpSync(distBundledAssets, path.resolve(docsDir, 'assets'), {
+              recursive: true,
+              force: true,
+            });
+            fs.writeFileSync(path.resolve(docsDir, '.nojekyll'), '');
+          }
         },
       },
     ],
