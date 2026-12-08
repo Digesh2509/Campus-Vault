@@ -1,3 +1,8 @@
+import calculusPhysicsImg from '../assets/images/calculus_physics_bundle_1796698312689.jpg';
+import dsaNotesImg from '../assets/images/dsa_handwritten_notes_1796698308823.jpg';
+import electronicsKitImg from '../assets/images/electronics_lab_kit_1796698319483.jpg';
+import drafterKitImg from '../assets/images/engineering_drafter_kit_1796698311073.jpg';
+import osTextbookImg from '../assets/images/os_architecture_textbook_1796698313051.jpg';
 import type {
   Channel,
   ChatMessage,
@@ -133,7 +138,7 @@ export const SEED_MATERIALS: MaterialListing[] = [
     condition: 'Annotated',
     description:
       '140 pages of neat, color-coded handwritten notes covering AVL/BST rotations, Dijkstra/BFS/DFS walkthroughs, recursion trees, and 22 solved past midsem problems with time complexity annotations.',
-    imageUrl: '/src/assets/images/dsa_handwritten_notes_1796698308823.jpg',
+    imageUrl: dsaNotesImg,
     priceLabel: 'Free to borrow (1 sem)',
     seniorId: 'peer_senior_1',
     seniorHandle: 'CobaltArchivist_408',
@@ -152,7 +157,7 @@ export const SEED_MATERIALS: MaterialListing[] = [
     condition: 'Like New',
     description:
       'Zero-play aluminum mini-drafter with calibrated protractor lock, hardwood T-square, brass bow compass set, and three 0.5mm/0.7mm drafting pencils. Ideal for first-year orthographic projection sheets.',
-    imageUrl: '/src/assets/images/engineering_drafter_kit_1796698311073.jpg',
+    imageUrl: drafterKitImg,
     priceLabel: '₹250 hand-down',
     seniorId: 'peer_senior_2',
     seniorHandle: 'VelvetDraftsman_312',
@@ -171,7 +176,7 @@ export const SEED_MATERIALS: MaterialListing[] = [
     condition: 'Lab Ready',
     description:
       'Tested organizer box with 830-point breadboard, pre-cut jumper wires, 7400/7404/7408/7432/7474 logic ICs, Arduino Uno with USB cable, and printed lab manual containing my verified truth tables.',
-    imageUrl: '/src/assets/images/electronics_lab_kit_1796698319483.jpg',
+    imageUrl: electronicsKitImg,
     priceLabel: 'Free hand-down',
     seniorId: 'peer_senior_3',
     seniorHandle: 'LucidCircuit_519',
@@ -190,7 +195,7 @@ export const SEED_MATERIALS: MaterialListing[] = [
     condition: 'Gently Used',
     description:
       'Hardcover reference edition with color-coded sticky tabs marking Processes, Virtual Memory, Caching, Deadlocks, and File Systems. Clean pages with pencil margin hints for viva questions.',
-    imageUrl: '/src/assets/images/os_architecture_textbook_1796698313051.jpg',
+    imageUrl: osTextbookImg,
     priceLabel: '₹300 refundable deposit',
     seniorId: 'peer_senior_1',
     seniorHandle: 'CobaltArchivist_408',
@@ -209,7 +214,7 @@ export const SEED_MATERIALS: MaterialListing[] = [
     condition: 'Gently Used',
     description:
       'Four core first-year reference volumes bundled with laminated Schrödinger and Maxwell equation revision cards and a spare non-programmable scientific calculator permitted in exam halls.',
-    imageUrl: '/src/assets/images/calculus_physics_bundle_1796698312689.jpg',
+    imageUrl: calculusPhysicsImg,
     priceLabel: 'Free to borrow (1 sem)',
     seniorId: 'peer_senior_4',
     seniorHandle: 'SilverOwl_204',

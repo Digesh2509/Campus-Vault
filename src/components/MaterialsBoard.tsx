@@ -10,6 +10,10 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import dsaNotesImg from '../assets/images/dsa_handwritten_notes_1796698308823.jpg';
+import electronicsKitImg from '../assets/images/electronics_lab_kit_1796698319483.jpg';
+import drafterKitImg from '../assets/images/engineering_drafter_kit_1796698311073.jpg';
+import osTextbookImg from '../assets/images/os_architecture_textbook_1796698313051.jpg';
 import type {
   MaterialCondition,
   MaterialListing,
@@ -57,19 +61,19 @@ const SEMESTERS = [
 const PRESET_PHOTOS = [
   {
     label: 'Handwritten Notebook',
-    url: '/src/assets/images/dsa_handwritten_notes_1796698308823.jpg',
+    url: dsaNotesImg,
   },
   {
     label: 'Mini-Drafter Kit',
-    url: '/src/assets/images/engineering_drafter_kit_1796698311073.jpg',
+    url: drafterKitImg,
   },
   {
     label: 'Digital Lab Kit',
-    url: '/src/assets/images/electronics_lab_kit_1796698319483.jpg',
+    url: electronicsKitImg,
   },
   {
     label: 'Reference Textbook',
-    url: '/src/assets/images/os_architecture_textbook_1796698313051.jpg',
+    url: osTextbookImg,
   },
 ];
 
@@ -84,13 +88,14 @@ export const SafeMaterialImage: React.FC<SafeMaterialImageProps> = ({
   alt,
   title,
 }) => {
+  const normalizedSrc = src.startsWith('/src/assets/') ? `.${src}` : src;
   const [errored, setErrored] = useState(false);
 
   useEffect(() => {
     setErrored(false);
-  }, [src]);
+  }, [normalizedSrc]);
 
-  if (errored || !src) {
+  if (errored || !normalizedSrc) {
     return (
       <div className="w-full h-full bg-gradient-to-br from-[#131B2E] via-[#101829] to-[#0B0F19] flex flex-col items-center justify-center p-4 text-center">
         <BookOpen className="w-7 h-7 text-indigo-400/70 mb-2" />
@@ -101,7 +106,7 @@ export const SafeMaterialImage: React.FC<SafeMaterialImageProps> = ({
 
   return (
     <img
-      src={src}
+      src={normalizedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       draggable={false}
