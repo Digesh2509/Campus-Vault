@@ -1,0 +1,8 @@
+{
+  "name": "CampusVault",
+  "description": "Anonymous, privacy-first peer-to-peer campus community and study-material sharing platform with E2EE chat, GuardBot AI moderation, and anti-screenshot protection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
